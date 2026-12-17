@@ -472,5 +472,7 @@ UDAHUB_TEST_POSTGRES_URL=postgresql+psycopg://postgres:<password>@localhost:5432
   in the sandbox delivers only to verified addresses until production access is granted.
 - Customer tokens can't be revoked before they expire: there is no logout, refresh token or deny-list, and
   there is no password reset yet. Keep `JWT_TTL_MINUTES` short.
+- The tools can only be used by the agent service. Offering them as an MCP server would let other MCP hosts use
+  them too; that design is proposed, not built (see [MCP (proposed)](../design/README.md#mcp-proposed-the-tools-as-an-mcp-server)).
 - The auth service and the gateway share one signing key (HS256). With RS256 or EdDSA, the gateway would hold
   only a public key and could not create tokens.

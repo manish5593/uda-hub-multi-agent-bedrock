@@ -77,6 +77,19 @@ and reports routing, outcome, tool and answer accuracy: **108 of 108 runs passed
 Claude Haiku 4.5 on Bedrock ([results](#evaluation-results)). Earlier runs scored 94–99%, so expect an occasional miss. GitHub
 Actions runs the offline tests on every pull request.
 
+### Proposed: the tools as an MCP server
+
+**Not built yet.** Today the agents' tools are LangChain `StructuredTool`s inside the agent service. This diagram
+shows how the same tools could be offered as a [Model Context Protocol](https://modelcontextprotocol.io) (MCP)
+server, so that any MCP host (this agent, or Claude Desktop for support staff) could use them without extra code:
+
+![UDA-Hub tools as an MCP server (proposed)](design/mcp_workflow.svg)
+
+The agent service would be the MCP host, with an MCP client that discovers the tools with `tools/list` and calls
+them with `tools/call`. The safeguards would stay in code, in the server: the customer comes from the auth token,
+never from a tool argument, and ids and business rules are checked before anything changes. See
+[MCP (proposed)](design/README.md#mcp-proposed-the-tools-as-an-mcp-server) for the steps.
+
 ## Repository layout
 
 | Path | Contents |

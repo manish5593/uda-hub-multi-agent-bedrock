@@ -19,6 +19,7 @@ Files in this folder:
 |---|---|
 | `architecture.svg` | The agent workflow above: every node by its name in the code, the decision paths, tools, data stores and memory |
 | `deployment.svg` | Where that workflow runs as microservices (see [Deployment](#deployment)): API gateway, services including auth, Postgres, migrations, Prometheus and Grafana, Langfuse, and the model providers |
+| `mcp_workflow.svg` | **Proposed, not built:** the account and knowledge tools offered as an MCP server, with the agent service as MCP host (see [MCP (proposed)](#mcp-proposed-the-tools-as-an-mcp-server)) |
 | `workflow_graph.mmd` | The same diagram as `architecture.svg` in Mermaid, so GitHub and IDEs can render it: the same layout, node descriptions, route labels, tools panel and colours, with a red `LLM` badge on the nodes that call the model; the text is black. In labels, write colours as `rgb(...)`: Mermaid reads `#xxxxxx;` as a character code and breaks the style. It is hand-written; when the graph changes, check its nodes and edges against `orchestrator.get_graph().draw_mermaid()`. |
 | `../README.md` | This design document |
 
@@ -151,6 +152,43 @@ Thresholds are set in `agentic/config.py` and can be overridden with env vars.
   with a duplicate check that ignores case and punctuation.
 
 The tool tables are in [`../solution/agentic/tools/README.md`](../solution/agentic/tools/README.md).
+
+## MCP (proposed): the tools as an MCP server
+
+**Not built yet.** The tools above are LangChain tools that only this agent can use. The
+[Model Context Protocol](https://modelcontextprotocol.io) (MCP) is an open standard for offering tools to any AI
+application: a tool is written once, in an MCP server, and any MCP host can discover and call it. This is how
+UDA-Hub's tools could be offered that way:
+
+![UDA-Hub tools as an MCP server (proposed)](mcp_workflow.svg)
+
+| Part | In UDA-Hub |
+|---|---|
+| **MCP host** | The agent service: the LangGraph agent, which decides with the model which tool to use |
+| **MCP client** | Inside the host, for example `langchain-mcp-adapters`, which turns the server's tools into LangChain tools |
+| **MCP server** | A CultPass server (for example with FastMCP) offering **tools** (the account tools and `search_knowledge_base`), **resources** (help articles, the experience catalogue) and **prompts** (ticket summary, escalation handoff) |
+| **Transport** | JSON-RPC over HTTP between the agent service and the server |
+
+The workflow, numbered as in the diagram:
+
+1. **Connect:** the client and the server agree on what each supports (`initialize`).
+2. **Discover:** `tools/list` returns each tool's name, description and JSON schema for its arguments.
+3. **Offer:** the agent gives those tool definitions to the model.
+4. **Choose:** the model asks for a tool, for example `book_experience(experience_id)`. It only asks; it runs nothing.
+5. **Call:** the client sends `tools/call` to the server.
+6. **Check:** the server's code checks the customer, the id and the business rules, then calls the CultPass service.
+7. **Return:** the result, or a clear error, comes back as JSON.
+8. **Answer:** the model writes the reply, and `quality_gate` checks it before it is sent.
+
+Steps 1 and 2 happen once when the agent starts; steps 3 to 8 each time the model uses a tool.
+
+The [safeguards](#safeguards-the-llm-proposes-code-decides) would move into the server unchanged, with one
+difference: the customer's id can no longer be bound into each tool when the agent builds it, so the server must
+take it from the caller's authenticated session (the auth token), never from a tool argument. Otherwise the model
+could act on another customer's account. Tool results that contain text should be treated as data, not as
+instructions, so a tool's output can't steer the model (prompt injection).
+
+`fastmcp` and `langchain-mcp-adapters` are already listed in `requirements.txt`, but no code uses them yet.
 
 ## Safeguards: the LLM proposes, code decides
 

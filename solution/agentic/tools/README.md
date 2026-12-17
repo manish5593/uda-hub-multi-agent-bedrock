@@ -84,3 +84,12 @@ Cached SQLAlchemy engines and a session context manager for `udahub.db` and `cul
 3. If it should accept only ids the agent looked up, check them against `seen_reservation_ids` or
    `seen_experience_ids`. If a successful call should always reach a human, add its name to `ESCALATING_TOOLS`.
 4. Add unit tests for its rules to `tests/test_tools.py`.
+
+## Offering the tools over MCP (proposed)
+
+**Not built yet.** These tools could also be offered as a Model Context Protocol (MCP) server, so any MCP host
+could use them, not only this agent. The plain functions would stay as they are; a FastMCP server would wrap them
+as the LangChain wrappers do now. The rules above still apply, with one change: an MCP server can't bind the
+customer's id in when the agent builds its tools, so it must take it from the caller's auth token, never from a
+tool argument. The diagram and the workflow are in
+[MCP (proposed)](../../../design/README.md#mcp-proposed-the-tools-as-an-mcp-server).

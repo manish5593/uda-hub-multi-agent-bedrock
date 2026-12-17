@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1010" width="1200" height="1010" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+</defs>
+<style>
+  .h{font-size:24px;font-weight:700;fill:#1a202c}
+  .sh{font-size:13px;fill:#4a5568}
+  .t{font-size:15px;font-weight:700;fill:#1a202c;text-anchor:middle}
+  .s{font-size:12.5px;fill:#4a5568;text-anchor:middle}
+  .sec{font-size:13px;font-weight:700;fill:#1a202c}
+  .li{font-size:12.5px;fill:#2d3748;font-family:Menlo,Consolas,monospace}
+  .tx{font-size:12.5px;fill:#2d3748}
+  .lab{font-size:12px;fill:#2563eb;font-weight:600}
+  .w{font-size:12px;font-weight:700;fill:#ffffff;text-anchor:middle}
+  .step{font-size:13px;fill:#1a202c}
+</style>
+<rect width="1200" height="1010" fill="#ffffff"/>
+
+<!-- header -->
+<text x="40" y="44" class="h">UDA-Hub tools as an MCP server: how it would work</text>
+<text x="40" y="68" class="sh">Proposed design, not built. Today the same tools are LangChain StructuredTools inside the agent service.</text>
+
+<!-- model API -->
+<rect x="330" y="96" width="260" height="62" rx="10" fill="#2d3748"/>
+<text x="460" y="122" class="t" fill="#ffffff" style="fill:#ffffff">Model API</text>
+<text x="460" y="142" class="s" style="fill:#e2e8f0">Bedrock (Claude) or OpenAI</text>
+
+<!-- customer + gateway -->
+<rect x="30" y="230" width="190" height="62" rx="10" fill="#e8f6ee" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="125" y="256" class="t">Customer</text>
+<text x="125" y="276" class="s">web chat or channel</text>
+<rect x="30" y="360" width="190" height="72" rx="10" fill="#fdeefd" stroke="#c026d3" stroke-width="1.5"/>
+<text x="125" y="388" class="t">API gateway</text>
+<text x="125" y="408" class="s">checks API key or JWT</text>
+<line x1="125" y1="292" x2="125" y2="358" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+
+<!-- host -->
+<rect x="280" y="206" width="360" height="340" rx="14" fill="#fdf4ff" stroke="#c026d3" stroke-width="1.8"/>
+<text x="300" y="230" class="t" style="text-anchor:start">Agent service = MCP HOST</text>
+<rect x="305" y="246" width="310" height="112" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="460" y="274" class="t">LangGraph agent</text>
+<text x="460" y="296" class="s">account_agent, knowledge_agent</text>
+<text x="460" y="316" class="s">decides which tool to use (with the model)</text>
+<text x="460" y="336" class="s">quality_gate checks the reply before sending</text>
+<rect x="305" y="404" width="310" height="112" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="460" y="432" class="t">MCP CLIENT</text>
+<text x="460" y="454" class="s">langchain-mcp-adapters</text>
+<text x="460" y="474" class="s">turns the server's MCP tools into</text>
+<text x="460" y="494" class="s">LangChain tools for the agent</text>
+
+<line x1="220" y1="396" x2="303" y2="312" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="245" y="398" class="tx">message</text>
+
+<!-- host <-> model -->
+<line x1="560" y1="244" x2="560" y2="160" stroke="#4a5568" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+<circle cx="587" cy="190" r="11" fill="#2563eb"/><text x="587" y="194" class="w">3</text>
+<circle cx="613" cy="190" r="11" fill="#2563eb"/><text x="613" y="194" class="w">4</text>
+<circle cx="639" cy="190" r="11" fill="#2563eb"/><text x="639" y="194" class="w">8</text>
+
+<!-- agent <-> client -->
+<line x1="460" y1="358" x2="460" y2="402" stroke="#4a5568" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+
+<!-- server -->
+<rect x="720" y="150" width="450" height="472" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="945" y="176" class="t">CultPass MCP SERVER (FastMCP)</text>
+
+<rect x="745" y="192" width="400" height="190" rx="10" fill="#fff6e0" stroke="#b7791f" stroke-width="1.4"/>
+<text x="762" y="214" class="sec">TOOLS: actions the AI can do</text>
+<text x="762" y="242" class="li">get_my_account</text>
+<text x="762" y="266" class="li">get_my_reservations</text>
+<text x="762" y="290" class="li">find_experiences</text>
+<text x="762" y="314" class="li">book_experience</text>
+<text x="762" y="338" class="li">recommend_experiences</text>
+<text x="955" y="242" class="li">cancel_my_reservation</text>
+<text x="955" y="266" class="li">change_reservation_date</text>
+<text x="955" y="290" class="li">change_subscription</text>
+<text x="955" y="314" class="li">request_refund</text>
+<text x="955" y="338" class="li">search_knowledge_base</text>
+<text x="762" y="368" class="tx" style="font-style:italic">each has a name, a description and a JSON schema</text>
+
+<rect x="745" y="392" width="195" height="92" rx="10" fill="#ecfdf5" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="760" y="414" class="sec">RESOURCES: data to read</text>
+<text x="760" y="440" class="tx">help articles</text>
+<text x="760" y="462" class="tx">experience catalogue</text>
+
+<rect x="950" y="392" width="195" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="965" y="414" class="sec">PROMPTS: templates</text>
+<text x="965" y="440" class="tx">summarise a ticket</text>
+<text x="965" y="462" class="tx">write an escalation handoff</text>
+
+<rect x="745" y="494" width="400" height="112" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="762" y="516" class="sec" style="fill:#b91c1c">SAFETY IN SERVER CODE (code decides)</text>
+<text x="762" y="540" class="tx">customer id from the auth token, never a tool argument</text>
+<text x="762" y="560" class="tx">only ids that a lookup returned are accepted</text>
+<text x="762" y="580" class="tx">business rules checked: quota, free slots, blocked accounts</text>
+<text x="762" y="600" class="tx">errors go back as clear data, never a crash</text>
+
+<!-- client <-> server -->
+<line x1="617" y1="440" x2="718" y2="440" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="718" y1="482" x2="617" y2="482" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text x="646" y="414" class="lab" style="font-size:11px">tools/list</text><text x="646" y="430" class="lab" style="font-size:11px">tools/call</text>
+<text x="642" y="500" class="lab" style="font-size:11px">results</text>
+<text x="612" y="566" class="tx" style="font-size:11px;font-weight:600">JSON-RPC over HTTP</text>
+<circle cx="636" cy="461" r="11" fill="#2563eb"/><text x="636" y="465" class="w">1</text>
+<circle cx="660" cy="461" r="11" fill="#2563eb"/><text x="660" y="465" class="w">2</text>
+<circle cx="684" cy="461" r="11" fill="#2563eb"/><text x="684" y="465" class="w">5</text>
+<circle cx="708" cy="461" r="11" fill="#2563eb"/><text x="708" y="465" class="w">7</text>
+
+<!-- backends -->
+<rect x="745" y="680" width="190" height="64" rx="10" fill="#fdeefd" stroke="#c026d3" stroke-width="1.5"/>
+<text x="840" y="706" class="t">CultPass service</text>
+<text x="840" y="726" class="s">accounts, bookings (Postgres)</text>
+<rect x="955" y="680" width="190" height="64" rx="10" fill="#fdeefd" stroke="#c026d3" stroke-width="1.5"/>
+<text x="1050" y="706" class="t">Knowledge service</text>
+<text x="1050" y="726" class="s">articles + pgvector</text>
+<line x1="840" y1="622" x2="840" y2="678" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1050" y1="622" x2="1050" y2="678" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="868" cy="650" r="11" fill="#2563eb"/><text x="868" y="654" class="w">6</text>
+
+<!-- other hosts -->
+<rect x="280" y="596" width="360" height="74" rx="12" fill="#ffffff" stroke="#2e8b57" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="460" y="624" class="t">Other MCP hosts can reuse it</text>
+<text x="460" y="646" class="s">e.g. Claude Desktop or Claude Code for support staff</text>
+<line x1="640" y1="626" x2="718" y2="600" stroke="#2e8b57" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="30" y="616" class="tx" style="font-weight:600;fill:#2e8b57">Write the tools once,</text>
+<text x="30" y="636" class="tx" style="font-weight:600;fill:#2e8b57">use them from any AI app</text>
+
+<!-- steps -->
+<rect x="30" y="780" width="1140" height="200" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="50" y="808" class="sec" style="font-size:15px">The workflow, step by step (numbers match the diagram)</text>
+<g>
+<circle cx="62" cy="838" r="11" fill="#2563eb"/><text x="62" y="842" class="w">1</text>
+<text x="82" y="843" class="step"><tspan font-weight="700">Connect:</tspan> client and server agree on capabilities (initialize)</text>
+<circle cx="62" cy="872" r="11" fill="#2563eb"/><text x="62" y="876" class="w">2</text>
+<text x="82" y="877" class="step"><tspan font-weight="700">Discover:</tspan> tools/list returns names, descriptions, JSON schemas</text>
+<circle cx="62" cy="906" r="11" fill="#2563eb"/><text x="62" y="910" class="w">3</text>
+<text x="82" y="911" class="step"><tspan font-weight="700">Offer:</tspan> the agent gives these tool definitions to the model</text>
+<circle cx="62" cy="940" r="11" fill="#2563eb"/><text x="62" y="944" class="w">4</text>
+<text x="82" y="945" class="step"><tspan font-weight="700">Choose:</tspan> the model picks a tool, e.g. book_experience(id)</text>
+<circle cx="622" cy="838" r="11" fill="#2563eb"/><text x="622" y="842" class="w">5</text>
+<text x="642" y="843" class="step"><tspan font-weight="700">Call:</tspan> the client sends tools/call to the server</text>
+<circle cx="622" cy="872" r="11" fill="#2563eb"/><text x="622" y="876" class="w">6</text>
+<text x="642" y="877" class="step"><tspan font-weight="700">Check:</tspan> server code checks customer, id and rules, then calls CultPass</text>
+<circle cx="622" cy="906" r="11" fill="#2563eb"/><text x="622" y="910" class="w">7</text>
+<text x="642" y="911" class="step"><tspan font-weight="700">Return:</tspan> the result, or a clear error, comes back as JSON</text>
+<circle cx="622" cy="940" r="11" fill="#2563eb"/><text x="622" y="944" class="w">8</text>
+<text x="642" y="945" class="step"><tspan font-weight="700">Answer:</tspan> the model writes the reply; the quality gate checks it</text>
+</g>
+<text x="50" y="970" class="sh">Steps 1-2 happen once when the agent starts. Steps 3-8 happen every time the model uses a tool.</text>
+</svg>
