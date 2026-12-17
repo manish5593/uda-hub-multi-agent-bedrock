@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c05621"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+</defs>
+<style>
+  .h{font-size:26px;font-weight:700;fill:#1a202c}
+  .sh{font-size:14px;fill:#4a5568}
+  .t{font-size:16px;font-weight:700;fill:#1a202c;text-anchor:middle}
+  .nick{font-size:12px;font-weight:700;fill:#c026d3;text-anchor:middle;letter-spacing:1px}
+  .s{font-size:12.5px;fill:#4a5568;text-anchor:middle}
+  .chip{font-size:11.5px;fill:#1a202c;text-anchor:middle;font-family:Menlo,Consolas,monospace}
+  .lab{font-size:11.5px;fill:#2563eb;font-weight:600}
+  .labg{font-size:11.5px;fill:#4a5568;font-weight:600}
+  .db{font-size:11px;fill:#7c2d12;text-anchor:middle;font-weight:600}
+  .bt{font-size:14px;font-weight:700;fill:#1a202c}
+  .bs{font-size:12.5px;fill:#2d3748}
+</style>
+<rect width="1400" height="940" fill="#ffffff"/>
+
+<text x="30" y="44" class="h">UDA-Hub: high-level architecture</text>
+<text x="30" y="68" class="sh">AI customer support for CultPass · LangGraph multi-agent system · 6 FastAPI microservices · Docker Compose</text>
+
+<!-- ============ CLIENTS ============ -->
+<text x="130" y="112" class="t" style="font-size:13px;fill:#2e8b57">WHO CALLS IN</text>
+<rect x="30" y="130" width="200" height="100" rx="12" fill="#e8f6ee" stroke="#2e8b57" stroke-width="1.6"/>
+<text x="130" y="160" class="t">Customers</text>
+<text x="130" y="182" class="s">logged in through the</text>
+<text x="130" y="200" class="s">web chat (/demo)</text>
+<text x="130" y="218" class="s" style="font-weight:600;fill:#2e8b57">JWT access token</text>
+
+<rect x="30" y="260" width="200" height="100" rx="12" fill="#e8f6ee" stroke="#2e8b57" stroke-width="1.6"/>
+<text x="130" y="290" class="t">Channels</text>
+<text x="130" y="312" class="s">web chat, email bridge,</text>
+<text x="130" y="330" class="s">other integrations</text>
+<text x="130" y="348" class="s" style="font-weight:600;fill:#2e8b57">API key</text>
+
+<line x1="230" y1="180" x2="288" y2="230" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="230" y1="310" x2="288" y2="270" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="130" y="386" class="labg" style="text-anchor:middle">HTTPS · public port 8080</text>
+
+<!-- ============ GATEWAY ============ -->
+<rect x="290" y="130" width="220" height="300" rx="14" fill="#fdeefd" stroke="#c026d3" stroke-width="2"/>
+<text x="400" y="154" class="nick">THE DOOR</text>
+<text x="400" y="176" class="t">API Gateway</text>
+<text x="400" y="196" class="s">the only public service</text>
+<line x1="310" y1="210" x2="490" y2="210" stroke="#e9b3ef"/>
+<text x="400" y="234" class="s">✔ checks API key or JWT</text>
+<text x="400" y="258" class="s">✔ rate limits each caller</text>
+<text x="400" y="282" class="s">✔ customers see only</text>
+<text x="400" y="298" class="s">their own tickets</text>
+<text x="400" y="322" class="s">✔ adds a request id</text>
+<text x="400" y="346" class="s">✔ returns only reply + status</text>
+<text x="400" y="370" class="s">✔ API docs at /docs</text>
+<rect x="335" y="392" width="130" height="24" rx="12" fill="#ffffff" stroke="#c026d3"/>
+<text x="400" y="409" class="db" style="fill:#86198f">no database</text>
+
+<!-- gateway -> agent -->
+<line x1="510" y1="260" x2="578" y2="260" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text x="515" y="250" class="lab">message</text>
+<text x="515" y="282" class="lab" style="fill:#b45309">internal</text>
+<text x="515" y="296" class="lab" style="fill:#b45309">token</text>
+
+<!-- ============ AGENT ============ -->
+<rect x="580" y="110" width="440" height="330" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="800" y="134" class="nick" style="fill:#7c3aed">THE BRAIN</text>
+<text x="800" y="156" class="t">Agent Service: LangGraph workflow</text>
+<text x="800" y="175" class="s">one graph run per customer message · owns no business data</text>
+
+<!-- row 1 -->
+<rect x="600" y="192" width="125" height="28" rx="8" fill="#edf2f7" stroke="#718096"/><text x="662" y="211" class="chip">load_context</text>
+<rect x="738" y="192" width="125" height="28" rx="8" fill="#e6fffa" stroke="#319795"/><text x="800" y="211" class="chip">classifier</text>
+<rect x="876" y="192" width="125" height="28" rx="8" fill="#faf5ff" stroke="#805ad5"/><text x="938" y="211" class="chip">supervisor</text>
+<line x1="725" y1="206" x2="736" y2="206" stroke="#4a5568" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="863" y1="206" x2="874" y2="206" stroke="#4a5568" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="800" y="243" class="s" style="font-size:11.5px">routes by rules in code ▼</text>
+<!-- row 2 -->
+<rect x="600" y="254" width="125" height="28" rx="8" fill="#ebf8ff" stroke="#3182ce"/><text x="662" y="273" class="chip">knowledge_agent</text>
+<rect x="738" y="254" width="125" height="28" rx="8" fill="#fffaf0" stroke="#9c4221"/><text x="800" y="273" class="chip">account_agent</text>
+<rect x="876" y="254" width="125" height="28" rx="8" fill="#fff5f5" stroke="#e53e3e"/><text x="938" y="273" class="chip">escalation</text>
+<text x="662" y="298" class="s" style="font-size:11px">RAG answers</text>
+<text x="800" y="298" class="s" style="font-size:11px">bookings, tools</text>
+<text x="938" y="298" class="s" style="font-size:11px">hand to a human</text>
+<text x="800" y="318" class="s" style="font-size:11.5px">▼</text>
+<!-- row 3 -->
+<rect x="600" y="326" width="125" height="28" rx="8" fill="#fffaf0" stroke="#dd6b20"/><text x="662" y="345" class="chip">quality_gate</text>
+<rect x="738" y="326" width="125" height="28" rx="8" fill="#edf2f7" stroke="#718096"/><text x="800" y="345" class="chip">finalize</text>
+<rect x="876" y="326" width="125" height="28" rx="8" fill="#edf2f7" stroke="#718096"/><text x="938" y="345" class="chip">write_memory</text>
+<line x1="725" y1="340" x2="736" y2="340" stroke="#4a5568" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="863" y1="340" x2="874" y2="340" stroke="#4a5568" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="800" y="380" class="s" style="font-weight:700;fill:#7c3aed">"The LLM proposes, code decides"</text>
+<rect x="705" y="398" width="190" height="24" rx="12" fill="#ffffff" stroke="#7c3aed"/>
+<text x="800" y="415" class="db" style="fill:#5b21b6">own DB: agent_state</text>
+
+<!-- ============ MODELS / EMAIL ============ -->
+<text x="1225" y="112" class="t" style="font-size:13px;fill:#2d3748">EXTERNAL SERVICES</text>
+<rect x="1085" y="130" width="285" height="160" rx="12" fill="#2d3748"/>
+<text x="1227" y="160" class="t" style="fill:#ffffff">AI Models</text>
+<text x="1227" y="186" class="s" style="fill:#e2e8f0">Amazon Bedrock: Claude Haiku 4.5</text>
+<text x="1227" y="206" class="s" style="fill:#e2e8f0">(Converse API)</text>
+<text x="1227" y="230" class="s" style="fill:#e2e8f0">or OpenAI: gpt-4o-mini</text>
+<text x="1227" y="256" class="s" style="fill:#e2e8f0">Embeddings: Titan V2 or OpenAI</text>
+<text x="1227" y="276" class="s" style="fill:#a0aec0;font-size:11.5px">switch with one setting</text>
+
+<line x1="1020" y1="190" x2="1083" y2="190" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text x="1026" y="180" class="lab">chat</text>
+
+
+<!-- ============ AMAZON SES ============ -->
+<rect x="30" y="440" width="200" height="210" rx="12" fill="#2d3748"/>
+<text x="130" y="468" class="t" style="fill:#ffffff">Amazon SES</text>
+<text x="130" y="490" class="s" style="fill:#e2e8f0">emails one-time codes</text>
+<text x="130" y="508" class="s" style="fill:#e2e8f0">to the customer's inbox</text>
+<line x1="50" y1="520" x2="210" y2="520" stroke="#4a5568"/>
+<text x="130" y="540" class="s" style="fill:#e2e8f0">sign-up · login · chat</text>
+<text x="130" y="560" class="s" style="fill:#e2e8f0">boto3 sesv2 send_email</text>
+<text x="130" y="580" class="s" style="fill:#e2e8f0">own domain (Route 53)</text>
+<text x="130" y="600" class="s" style="fill:#e2e8f0">signed: DKIM + DMARC</text>
+<text x="130" y="622" class="s" style="fill:#a0aec0;font-size:11.5px">codes hashed · expire in 10 min</text>
+<text x="130" y="638" class="s" style="fill:#a0aec0;font-size:11.5px">demo mode: code written to log</text>
+
+<!-- auth -> SES -->
+<line x1="290" y1="575" x2="232" y2="575" stroke="#c05621" stroke-width="2" marker-end="url(#ao)"/>
+<text x="236" y="566" class="lab" style="fill:#c05621;font-size:11px">sign-up,</text>
+<text x="236" y="592" class="lab" style="fill:#c05621;font-size:11px">login</text>
+<!-- agent -> SES (around the top) -->
+<path d="M640,110 L640,94 L16,94 L16,545 L28,545" fill="none" stroke="#c05621" stroke-width="2" marker-end="url(#ao)"/>
+<text x="300" y="112" class="lab" style="fill:#c05621">chat verification code (a guest proves their email)</text>
+<!-- ============ DATA SERVICES ============ -->
+<!-- agent -> data services -->
+<line x1="662" y1="440" x2="662" y2="518" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="808" y1="440" x2="808" y2="518" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="954" y1="440" x2="954" y2="518" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text x="822" y="478" class="lab">HTTP + internal token</text>
+
+<rect x="590" y="520" width="140" height="130" rx="12" fill="#fdeefd" stroke="#c026d3" stroke-width="1.6"/>
+<text x="660" y="542" class="nick">RECORDS</text>
+<text x="660" y="563" class="t" style="font-size:15px">Tickets</text>
+<text x="660" y="583" class="s">tickets, messages,</text>
+<text x="660" y="600" class="s">customer memory</text>
+<rect x="610" y="616" width="100" height="22" rx="11" fill="#fff7ed" stroke="#c2410c"/><text x="660" y="631" class="db">DB: tickets</text>
+
+<rect x="738" y="520" width="140" height="130" rx="12" fill="#fdeefd" stroke="#c026d3" stroke-width="1.6"/>
+<text x="808" y="542" class="nick">BUSINESS</text>
+<text x="808" y="563" class="t" style="font-size:15px">CultPass</text>
+<text x="808" y="583" class="s">customers, bookings,</text>
+<text x="808" y="600" class="s">business rules</text>
+<rect x="758" y="616" width="100" height="22" rx="11" fill="#fff7ed" stroke="#c2410c"/><text x="808" y="631" class="db">DB: cultpass</text>
+
+<rect x="886" y="520" width="140" height="130" rx="12" fill="#fdeefd" stroke="#c026d3" stroke-width="1.6"/>
+<text x="956" y="542" class="nick">LIBRARY</text>
+<text x="956" y="563" class="t" style="font-size:15px">Knowledge</text>
+<text x="956" y="583" class="s">help articles,</text>
+<text x="956" y="600" class="s">vector search (RAG)</text>
+<rect x="896" y="616" width="120" height="22" rx="11" fill="#fff7ed" stroke="#c2410c"/><text x="956" y="631" class="db">DB: + pgvector</text>
+
+<!-- knowledge -> embeddings -->
+<path d="M1026,585 L1050,585 L1050,275 L1083,275" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ab)"/>
+<text x="1066" y="480" class="lab" transform="rotate(-90 1066 480)">embeddings</text>
+
+<!-- ============ AUTH ============ -->
+<rect x="290" y="490" width="220" height="160" rx="14" fill="#fdeefd" stroke="#c026d3" stroke-width="1.8"/>
+<text x="400" y="514" class="nick">THE KEYS</text>
+<text x="400" y="536" class="t">Auth Service</text>
+<text x="400" y="558" class="s">sign-up and 2-step login</text>
+<text x="400" y="576" class="s">(password + emailed code)</text>
+<text x="400" y="594" class="s">bcrypt hashes · issues JWTs</text>
+<rect x="350" y="614" width="100" height="22" rx="11" fill="#fff7ed" stroke="#c2410c"/><text x="400" y="629" class="db">DB: auth</text>
+
+<line x1="400" y1="430" x2="400" y2="488" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text x="408" y="465" class="lab">login</text>
+<!-- gateway -> tickets -->
+<path d="M510,410 L545,410 L545,490 L640,490 L640,518" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+<text x="552" y="484" class="lab">read tickets</text>
+<!-- auth -> cultpass -->
+<path d="M400,650 L400,672 L808,672 L808,652" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="560" y="666" class="labg">is this a CultPass customer?</text>
+
+<!-- ============ BOTTOM BAND ============ -->
+<rect x="30" y="705" width="1340" height="210" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="50" y="733" class="bt" style="font-size:15px">Platform: shared by every service</text>
+
+<rect x="50" y="748" width="420" height="152" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="68" y="774" class="bt">🔒 Security</text>
+<text x="68" y="798" class="bs">• Public: API key (channels) or JWT (customers)</text>
+<text x="68" y="820" class="bs">• Internal: every service needs INTERNAL_API_TOKEN</text>
+<text x="68" y="842" class="bs">• Each service has its own database and login role</text>
+<text x="68" y="864" class="bs">• Constant-time key checks, rate limits, 404 not 403</text>
+<text x="68" y="886" class="bs">• Each service gets only the secrets it needs</text>
+
+<rect x="490" y="748" width="420" height="152" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="508" y="774" class="bt">📊 Observability</text>
+<text x="508" y="798" class="bs">• Prometheus: /metrics on every service</text>
+<text x="508" y="820" class="bs">• Grafana: traffic and support-outcome dashboard</text>
+<text x="508" y="842" class="bs">• Langfuse: traces every model and tool call</text>
+<text x="508" y="864" class="bs">• Request id followed across all services</text>
+<text x="508" y="886" class="bs">• /health and /ready checks</text>
+
+<rect x="930" y="748" width="420" height="152" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="948" y="774" class="bt">🛠 Build, run and test</text>
+<text x="948" y="798" class="bs">• Python · FastAPI + Pydantic · Uvicorn</text>
+<text x="948" y="820" class="bs">• PostgreSQL 16 + pgvector · Alembic migrations</text>
+<text x="948" y="842" class="bs">• Docker Compose: one container per service</text>
+<text x="948" y="864" class="bs">• 200+ offline tests · GitHub Actions CI</text>
+<text x="948" y="886" class="bs">• Eval suite: 38 cases, 114/114 runs on Claude</text>
+</svg>

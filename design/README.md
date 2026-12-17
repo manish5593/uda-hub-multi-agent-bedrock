@@ -17,6 +17,7 @@ Files in this folder:
 
 | File | Contents |
 |---|---|
+| `high_level_architecture.svg` | One-page overview of the whole system: callers, the six FastAPI services and their databases, the model APIs, Amazon SES for one-time codes, and the platform (security, observability, build and test) |
 | `architecture.svg` | The agent workflow above: every node by its name in the code, the decision paths, tools, data stores and memory |
 | `deployment.svg` | Where that workflow runs as microservices (see [Deployment](#deployment)): API gateway, services including auth, Postgres, migrations, Prometheus and Grafana, Langfuse, and the model providers |
 | `mcp_workflow.svg` | **Proposed, not built:** the account and knowledge tools offered as an MCP server, with the agent service as MCP host (see [MCP (proposed)](#mcp-proposed-the-tools-as-an-mcp-server)) |
