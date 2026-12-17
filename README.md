@@ -14,6 +14,12 @@ UDA-Hub is an intelligent, multi-agent decision suite that resolves customer sup
 platforms it serves. It is built with LangGraph. The first integrated account is **CultPass**, a
 subscription for cultural experiences.
 
+![UDA-Hub high-level architecture](design/high_level_architecture.svg)
+
+The whole system on one page: who calls in, the six FastAPI services and the database each owns, the model APIs,
+Amazon SES for one-time codes, and what every service shares. The two diagrams below show the agent workflow and
+the deployment in detail.
+
 ## Architecture
 
 Two diagrams describe the system, and both use the node names from the code
